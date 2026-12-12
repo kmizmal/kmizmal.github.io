@@ -12,8 +12,8 @@
     "version": "8.1.2"
   },
   "dependencies": {
-    "baseline-browser-mapping": "^2.11.43",
-    "caniuse-lite": "^1.0.30001819",
+    "baseline-browser-mapping": "^2.11.44",
+    "caniuse-lite": "^1.0.30001833",
     "cheerio": "^1.2.0",
     "hexo": "^8.1.2",
     "hexo-autoprefixer": "^2.0.0",
@@ -33,7 +33,7 @@
     "hexo-server": "^3.0.0",
     "hexo-tag-bilibili": "^0.3.1",
     "sass": "^1.109.0",
-    "sharp": "^0.35.5"
+    "sharp": "^0.35.6"
   },
   "pnpm": {
     "onlyBuiltDependencies": [
