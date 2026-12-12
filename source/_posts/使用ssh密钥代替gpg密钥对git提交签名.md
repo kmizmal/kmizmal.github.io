@@ -24,7 +24,7 @@ ssh-keygen -t ed25519 -C "your_email@example.com"
 
 ```bash
 git config --global gpg.format ssh
-git config --global user.signingkey ~/.ssh/KEY.PUB
+git config --global user.signingkey ~/.ssh/id_ed25519.pub
 ```
 
 > [!TIP]

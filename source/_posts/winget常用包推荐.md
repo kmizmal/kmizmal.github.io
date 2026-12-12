@@ -123,9 +123,19 @@ winget install --id voidtools.Everything.Cli --exact --source winget
 winget install --id JRSoftware.InnoSetup.7 -e -s winget -i
 winget install --id JRSoftware.InnoSetup -e -s winget -i
 ```
-
+### CMake
+### Frpc-Desktop
 官网：[jrsoftware.org](https://jrsoftware.org/isinfo.php)
 
+### GO
+```powershell
+winget install --id GoLang.Go -h
+```
+
+### ChatGPT/Codex
+```powershell
+winget install --id OpenAI.ChatGPT
+```
 ## 命令中的参数
 
 | 参数                              | 含义                             |
