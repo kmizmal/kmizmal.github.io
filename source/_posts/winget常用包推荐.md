@@ -71,10 +71,13 @@ winget install --id=astral-sh.uv -e
 官网：[github.com/astral-sh/uv](https://github.com/astral-sh/uv)
 
 ### Java 25
+这条装的是 Oracle JDK 25，除了运行 Java 程序用的 `java`，也带了编译器 `javac`。临时写个小例子，直接 `java Hello.java` 就能跑，不用先手动编译一遍。
 
 ```powershell
 winget  install --id Oracle.JDK.25
 ```
+
+官网：[oracle.com/java](https://www.oracle.com/java/technologies/downloads/#jdk25-windows)
 
 ## 编辑器与多媒体
 
@@ -123,19 +126,45 @@ winget install --id voidtools.Everything.Cli --exact --source winget
 winget install --id JRSoftware.InnoSetup.7 -e -s winget -i
 winget install --id JRSoftware.InnoSetup -e -s winget -i
 ```
-### CMake
-### Frpc-Desktop
+
 官网：[jrsoftware.org](https://jrsoftware.org/isinfo.php)
 
+### CMake
+常用来构建 C/C++ 项目。项目根目录下有 `CMakeLists.txt` 的话，一般先用 `cmake -S . -B build` 生成构建文件，再用 `cmake --build build` 编译。CMake 本身不是编译器，Windows 上还得另外准备 MSVC 之类的工具链。
+
+```powershell
+winget install --id Kitware.CMake -e
+```
+
+官网：[cmake.org](https://cmake.org/)
+
+### Frpc-Desktop
+frp 客户端（`frpc`）的图形界面，配端口映射不用再手写 `frpc.toml`。连了多台服务器，也能在一个窗口里分别启停、看日志。服务端（`frps`）需要另外准备。
+
+```powershell
+winget install --id luckjiawei.frp-desktop --exact --source winget
+```
+
+官网：[github.com/luckjiawei/frpc-desktop](https://github.com/luckjiawei/frpc-desktop)
+
 ### GO
+Go 语言的开发工具链。拿到一个单文件的小程序，`go run main.go` 可以直接编译运行。想留个 `.exe` 下次用，执行 `go build main.go` 就会在当前目录生成 `main.exe`。
+
 ```powershell
 winget install --id GoLang.Go -h
 ```
 
+官网：[go.dev](https://go.dev/)
+
 ### ChatGPT/Codex
+新版 ChatGPT 桌面端已经集成了 Codex，平时聊天、看项目、改代码，在同一个窗口里切换就行。下面这条装的是桌面端，终端里用的 Codex CLI 对应另一个包 `OpenAI.Codex`。
+
 ```powershell
 winget install --id OpenAI.ChatGPT
 ```
+
+官网：[chatgpt.com/download](https://chatgpt.com/download/)
+
 ## 命令中的参数
 
 | 参数                              | 含义                             |
