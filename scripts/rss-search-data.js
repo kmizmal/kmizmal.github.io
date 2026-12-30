@@ -24,8 +24,10 @@ function plainText(html, firstParagraph = false) {
   return '';
 }
 
-function summaryFor(post) {
-  const text = plainText(post.description) || plainText(post.excerpt) || plainText(post.content, true);
+function summaryFor(post, renderMarkdown = text => text) {
+  const description = typeof post.description === 'string' && post.description.trim();
+  const text = (description && plainText(renderMarkdown(description))) ||
+    plainText(post.excerpt) || plainText(post.content, true);
   const [first] = sentences.segment(text);
   return Array.from(first?.segment.trim() || '').slice(0, 100).join('');
 }
@@ -39,11 +41,16 @@ function names(terms) {
   return Array.from(terms?.data || terms || [], term => typeof term === 'string' ? term : term.name).filter(Boolean);
 }
 
-function collectEntries(posts, urlFor) {
+function displayTitle(title) {
+  if (typeof title === 'string' && title.trim()) return title;
+  return Number.isFinite(title) ? String(title) : '未命名文章';
+}
+
+function collectEntries(posts, urlFor, renderMarkdown) {
   return posts.filter(isPublicPost).map(post => ({
     url: urlFor(post.path),
-    title: post.title || '未命名文章',
-    summary: summaryFor(post),
+    title: displayTitle(post.title),
+    summary: summaryFor(post, renderMarkdown),
     tags: names(post.tags),
     categories: names(post.categories),
     date: isoDate(post.date)

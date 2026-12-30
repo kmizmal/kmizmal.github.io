@@ -9,6 +9,8 @@ on:
       - main
     paths:
       - "source/**"
+      - "scripts/**"
+      - "tests/**"
       - "themes/**"
       - "scaffolds/**"
       - "_config.yml"
@@ -52,6 +54,11 @@ jobs:
 
       - name: Generate static files
         run: bun x hexo generate
+
+      - name: Test feed and search
+        env:
+          REQUIRE_SITE_OUTPUT: "1"
+        run: bun run test
 
       - name: Verify build output
         run: |

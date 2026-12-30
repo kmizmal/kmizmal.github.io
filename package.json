@@ -7,7 +7,7 @@
     "clean": "hexo clean",
     "deploy": "hexo deploy",
     "server": "hexo server",
-    "test": "bun test ./tests/feed-search.test.js"
+    "test": "bun test ./tests/feed-search.test.js ./tests/search-client.test.js"
   },
   "hexo": {
     "version": "8.1.2"
